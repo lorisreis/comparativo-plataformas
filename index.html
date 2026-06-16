@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparativo de Plataformas — Infoprodutos 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07090F;
+    --surface: #0F1219;
+    --surface2: #161B26;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.13);
+    --text: #F0F2F8;
+    --muted: #7A829A;
+    --faint: #3A3F52;
+
+    --hot: #FF5722;
+    --hot-dim: rgba(255,87,34,0.12);
+    --hot-border: rgba(255,87,34,0.3);
+
+    --kiwi: #7C3AED;
+    --kiwi-dim: rgba(124,58,237,0.12);
+    --kiwi-border: rgba(124,58,237,0.35);
+
+    --ticto: #0EA5E9;
+    --ticto-dim: rgba(14,165,233,0.1);
+    --ticto-border: rgba(14,165,233,0.3);
+
+    --gold: #F59E0B;
+    --red-warn: #EF4444;
+    --green-ok: #22C55E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    padding: 72px 32px 56px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-eyebrow::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--faint);
+  }
+
+  .header h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+
+  .header h1 span {
+    background: linear-gradient(135deg, #FF5722 0%, #7C3AED 50%, #0EA5E9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .header-date {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* CALCULADORA */
+  .calc-wrapper {
+    max-width: 1100px;
+    margin: 0 auto 64px;
+    padding: 0 32px;
+  }
+
+  .calc-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .calc-header {
+    padding: 24px 32px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .calc-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(245,158,11,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+  }
+
+  .calc-header-text h2 { font-size: 15px; font-weight: 700; }
+  .calc-header-text p { font-size: 12px; color: var(--muted); }
+
+  .calc-body { padding: 28px 32px 32px; }
+
+  .calc-input-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .calc-label { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+
+  .price-input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 0 16px;
+    gap: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .price-input-wrap:focus-within { border-color: var(--gold); }
+
+  .price-prefix {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .price-input {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    width: 120px;
+    padding: 12px 0;
+  }
+
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  @media(max-width:700px){ .calc-results { grid-template-columns: 1fr; } }
+
+  .result-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .result-card.winner { border-color: var(--green-ok); }
+  .result-card.winner::before {
+    content: '✦ MELHOR RESULTADO';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--green-ok);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .result-platform-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .platform-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .result-gross { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+
+  .result-net {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .result-breakdown {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.7;
+  }
+
+  .result-bar-wrap {
+    margin-top: 14px;
+    height: 4px;
+    background: var(--faint);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .result-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* PLATAFORMAS */
+  .platforms {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .platform-card {
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 0.3s;
+  }
+
+  .platform-card.hot:hover { border-color: var(--hot-border); }
+  .platform-card.kiwi:hover { border-color: var(--kiwi-border); }
+  .platform-card.ticto:hover { border-color: var(--ticto-border); }
+
+  .platform-card::before {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 100%;
+  }
+  .platform-card.hot::before  { background: linear-gradient(90deg, var(--hot),   transparent 70%); }
+  .platform-card.kiwi::before { background: linear-gradient(90deg, var(--kiwi),  transparent 70%); }
+  .platform-card.ticto::before{ background: linear-gradient(90deg, var(--ticto), transparent 70%); }
+
+  .platform-header {
+    padding: 32px 36px 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .platform-name-group { display: flex; align-items: center; gap: 16px; }
+
+  .platform-logo-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    flex-shrink: 0;
+  }
+
+  .hot  .platform-logo-box { background: var(--hot-dim);   color: var(--hot);   border: 1px solid var(--hot-border);   }
+  .kiwi .platform-logo-box { background: var(--kiwi-dim);  color: var(--kiwi);  border: 1px solid var(--kiwi-border);  }
+  .ticto.platform-card .platform-logo-box { background: var(--ticto-dim); color: var(--ticto); border: 1px solid var(--ticto-border); }
+
+  .platform-title   { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .platform-tagline { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .platform-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 4px; }
+
+  .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; }
+  .badge-ok      { background: rgba(34,197,94,0.12);  color: #22C55E; border: 1px solid rgba(34,197,94,0.2);  }
+  .badge-warn    { background: rgba(245,158,11,0.12); color: #F59E0B; border: 1px solid rgba(245,158,11,0.2); }
+  .badge-neutral { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border);  }
+
+  .platform-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media(max-width:780px){ .platform-body { grid-template-columns: 1fr; } }
+
+  .info-section {
+    padding: 28px 32px;
+    border-right: 1px solid var(--border);
+  }
+  .info-section:last-child { border-right: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .rate-main {
+    font-size: 26px;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+
+  .hot   .rate-main { color: var(--hot); }
+  .kiwi  .rate-main { color: var(--kiwi); }
+  .ticto .rate-main { color: var(--ticto); }
+
+  .rate-note { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .rate-note strong { color: var(--text); font-weight: 600; }
+
+  .separator { height: 1px; background: var(--border); margin: 14px 0; }
+
+  .fee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .fee-row:last-child { border-bottom: none; }
+  .fee-label { color: var(--muted); }
+  .fee-val { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .fee-ok      { color: var(--green-ok); }
+  .fee-warn    { color: var(--gold); }
+  .fee-bad     { color: var(--red-warn); }
+  .fee-neutral { color: var(--text); }
+
+  .features-row {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 32px;
+  }
+  @media(max-width:600px){ .features-row { grid-template-columns: 1fr; } }
+
+  .features-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    grid-column: 1 / -1;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .fi-check { color: var(--green-ok); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .fi-cross { color: var(--red-warn); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .fi-warn  { color: var(--gold);     font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .feature-item span { color: var(--text); line-height: 1.4; }
+  .feature-item small { color: var(--muted); font-size: 11px; display: block; margin-top: 1px; }
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 24px 32px;
+    gap: 32px;
+  }
+  @media(max-width:600px){ .pros-cons { grid-template-columns: 1fr; } }
+
+  .pros-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .pros-title.pos { color: var(--green-ok); }
+  .pros-title.neg { color: var(--red-warn); }
+
+  .pros-item {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .pros-item:last-child { border-bottom: none; }
+  .pros-item .icon { flex-shrink: 0; margin-top: 1px; }
+
+  /* TABELA */
+  .table-section {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    padding: 0 32px;
+  }
+
+  .section-heading {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-heading::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 18px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  thead th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:nth-child(2) { color: var(--hot); }
+  thead th:nth-child(3) { color: var(--kiwi); }
+  thead th:nth-child(4) { color: var(--ticto); }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.025); }
+  tbody tr:last-child { border-bottom: none; }
+
+  td { padding: 13px 20px; vertical-align: middle; }
+  td:first-child { color: var(--muted); font-weight: 500; }
+  td .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  .footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .footer-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .footer p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Comparativo de Plataformas</div>
+  <h1>Onde vender<br>o seu <span>produto digital</span></h1>
+  <p class="header-sub">Análise completa das 3 principais plataformas de infoprodutos do Brasil — taxas, recursos, diferenciais e o que ninguém costuma te contar antes de assinar.</p>
+  <p class="header-date">// Atualizado junho 2026</p>
+</div>
+
+<!-- CALCULADORA -->
+<div class="calc-wrapper">
+  <div class="calc-card">
+    <div class="calc-header">
+      <div class="calc-icon">⚡</div>
+      <div class="calc-header-text">
+        <h2>Simulador de Receita Líquida</h2>
+        <p>Digite o preço do produto e veja quanto você recebe em cada plataforma por venda</p>
+      </div>
+    </div>
+    <div class="calc-body">
+      <div class="calc-input-row">
+        <span class="calc-label">Preço do produto</span>
+        <div class="price-input-wrap">
+          <span class="price-prefix">R$</span>
+          <input type="number" class="price-input" id="priceInput" value="197" min="1" max="9999" step="1">
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="result-card" id="card-hot">
+          <div class="result-platform-name">
+            <div class="platform-dot" style="background:var(--hot)"></div>
+            Hotmart
+          </div>
+          <div class="result-gross" id="gross-hot"></div>
+          <div class="result-net" id="net-hot" style="color:var(--hot)">—</div>
+          <div class="result-breakdown" id="breakdown-hot"></div>
+          <div class="result-bar-wrap"><div class="result-bar" id="bar-hot" style="background:var(--hot);width:0%"></div></div>
+        </div>
+        <div class="result-card" id="card-kiwi">
+          <div class="result-platform-name">
+            <div class="platform-dot" style="background:var(--kiwi)"></div>
+            Kiwify
+          </div>
+          <div class="result-gross" id="gross-kiwi"></div>
+          <div class="result-net" id="net-kiwi" style="color:var(--kiwi)">—</div>
+          <div class="result-breakdown" id="breakdown-kiwi"></div>
+          <div class="result-bar-wrap"><div class="result-bar" id="bar-kiwi" style="background:var(--kiwi);width:0%"></div></div>
+        </div>
+        <div class="result-card" id="card-ticto">
+          <div class="result-platform-name">
+            <div class="platform-dot" style="background:var(--ticto)"></div>
+            Ticto
+          </div>
+          <div class="result-gross" id="gross-ticto"></div>
+          <div class="result-net" id="net-ticto" style="color:var(--ticto)">—</div>
+          <div class="result-breakdown" id="breakdown-ticto"></div>
+          <div class="result-bar-wrap"><div class="result-bar" id="bar-ticto" style="background:var(--ticto);width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLATAFORMAS -->
+<div class="platforms">
+
+  <!-- HOTMART -->
+  <div class="platform-card hot">
+    <div class="platform-header">
+      <div class="platform-name-group">
+        <div class="platform-logo-box">H</div>
+        <div>
+          <div class="platform-title">Hotmart</div>
+          <div class="platform-tagline">O maior ecossistema de infoprodutos da América Latina</div>
+        </div>
+      </div>
+      <div class="platform-badges">
+        <span class="badge badge-neutral">Fundada 2011 · BH-MG</span>
+        <span class="badge badge-ok">188+ países</span>
+        <span class="badge badge-neutral">Unicórnio · US$ 1B+</span>
+      </div>
+    </div>
+
+    <div class="platform-body">
+      <div class="info-section">
+        <div class="section-label">💸 Taxas por venda</div>
+        <div class="rate-main">9,9% + R$ 1</div>
+        <div class="rate-note">Por venda aprovada, para produtos acima de R$ 20.<br><strong>Microtransação (&lt; R$ 20):</strong> 20% sobre o valor.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Player de vídeo (opcional)</span><span class="fee-val fee-warn">+ R$ 2,49/venda</span></div>
+        <div class="fee-row"><span class="fee-label">Assinaturas (player)</span><span class="fee-val fee-neutral">R$ 2,49 + R$ 0,50/rec.</span></div>
+        <div class="fee-row"><span class="fee-label">Parcelamento (juro comprador)</span><span class="fee-val fee-warn">3,49%/mês</span></div>
+        <div class="fee-row"><span class="fee-label">Faturamento 6 dígitos</span><span class="fee-val fee-ok">até 8,9%</span></div>
+        <div class="fee-row"><span class="fee-label">Faturamento 7 dígitos</span><span class="fee-val fee-ok">negociável</span></div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-label">🏦 Saques e prazos</div>
+        <div class="rate-main" style="font-size:20px">R$ 1,99/saque</div>
+        <div class="rate-note">Taxa fixa por solicitação. A menor entre as três plataformas.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Valor mínimo</span><span class="fee-val fee-neutral">R$ 2,00</span></div>
+        <div class="fee-row"><span class="fee-label">Prazo padrão (cartão)</span><span class="fee-val fee-warn">30 dias corridos</span></div>
+        <div class="fee-row"><span class="fee-label">Pix / Boleto</span><span class="fee-val fee-ok">Disponível imediato</span></div>
+        <div class="fee-row"><span class="fee-label">Antecipação 2 dias</span><span class="fee-val fee-warn">+ 3,59%</span></div>
+        <div class="fee-row"><span class="fee-label">Antecipação 14 dias</span><span class="fee-val fee-neutral">+ 2,19%</span></div>
+        <div class="fee-row"><span class="fee-label">Antecipação flexível</span><span class="fee-val fee-warn">+ 4,79%</span></div>
+        <div class="fee-row"><span class="fee-label">Limite CPF / CNPJ</span><span class="fee-val fee-ok">Sem limite atual</span></div>
+        <div class="fee-row"><span class="fee-label">Diferença CPF vs CNPJ</span><span class="fee-val fee-neutral">Sem diferença de taxa</span></div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-label">🎬 Player de Vídeo</div>
+        <div class="rate-main" style="font-size:20px;color:var(--gold)">R$ 2,49/venda</div>
+        <div class="rate-note">Player opcional. Se hospedar vídeos no Hotmart Club, essa taxa incide por venda aprovada.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Hospedagem de vídeo</span><span class="fee-val fee-warn">Pago por venda</span></div>
+        <div class="fee-row"><span class="fee-label">Qualidade adaptativa</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">Proteção anti-pirataria (DRM)</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">App mobile (Sparkle)</span><span class="fee-val fee-ok">iOS e Android</span></div>
+        <div class="fee-row"><span class="fee-label">Offline pelo app</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">Legendas automáticas</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">Usar Vimeo/YouTube</span><span class="fee-val fee-ok">Sim (sem taxa extra)</span></div>
+      </div>
+    </div>
+
+    <div class="features-row">
+      <div class="features-title">📦 Recursos da plataforma</div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Hotmart Club</strong> — Área de membros com módulos, aulas, turmas e certificados<small>Layout personalizável por marca, notas do aluno</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Hotmart Pages</strong> — Builder de landing pages nativo<small>Diferencial exclusivo: Kiwify e Ticto não têm isso</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Hotmart Send</strong> — E-mail marketing com automações integradas<small>Diferencial exclusivo entre as três plataformas</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Marketplace de afiliados</strong> — Maior rede ativa do Brasil</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Coprodução</strong> — Divisão de receita entre produtor e coprodutores</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Order bump e upsell</strong> nativos no checkout</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Assinaturas recorrentes</strong> — Pix, boleto e cartão</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>App Sparkle</strong> — Aluno acessa conteúdo offline pelo celular</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Certificado de conclusão</strong> emitido automaticamente</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Presença internacional</strong> — 188+ países, múltiplas moedas</span></div>
+      <div class="feature-item"><span class="fi-warn">⚡</span><span><strong>Hotmart Send / Pages</strong> podem ter custos adicionais dependendo do uso</span></div>
+      <div class="feature-item"><span class="fi-cross">✗</span><span><strong>Sem processador próprio</strong> — usa adquirentes externos</span></div>
+    </div>
+
+    <div class="pros-cons">
+      <div>
+        <div class="pros-title pos">✦ Diferenciais</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Maior marketplace de afiliados do Brasil — mais pessoas vendendo por você</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Pages e Send nativos: funil completo dentro de uma única plataforma</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>App Sparkle com conteúdo offline e proteção DRM avançada</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Plataforma mais conhecida — comprador reconhece e confia</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Taxa de saque mais barata: R$ 1,99</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Presença em 188+ países com suporte a múltiplas moedas</div>
+      </div>
+      <div>
+        <div class="pros-title neg">✗ Desvantagens</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Player de vídeo cobra R$ 2,49 extra por venda — pode ser evitado com YouTube/Vimeo</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Prazo padrão de 30 dias para cartão — o mais lento entre as três</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Taxa de parcelamento 3,49%/mês impacta conversão</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Marca da plataforma se sobrepõe — aluno compra "na Hotmart", não em você</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Antecipação cara: 3,59% para receber em 2 dias</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Migração complexa para outra plataforma se precisar sair</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KIWIFY -->
+  <div class="platform-card kiwi">
+    <div class="platform-header">
+      <div class="platform-name-group">
+        <div class="platform-logo-box">K</div>
+        <div>
+          <div class="platform-title">Kiwify</div>
+          <div class="platform-tagline">Simples de usar, rápida para escalar</div>
+        </div>
+      </div>
+      <div class="platform-badges">
+        <span class="badge badge-neutral">Fundada 2020 · SC</span>
+        <span class="badge badge-ok">Y Combinator</span>
+        <span class="badge badge-ok">Vídeo incluso grátis</span>
+      </div>
+    </div>
+
+    <div class="platform-body">
+      <div class="info-section">
+        <div class="section-label">💸 Taxas por venda</div>
+        <div class="rate-main">8,99% + R$ 2,49</div>
+        <div class="rate-note">Por venda aprovada. Sem mensalidade. Sem taxa de adesão.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Player de vídeo</span><span class="fee-val fee-ok">GRÁTIS e ilimitado</span></div>
+        <div class="fee-row"><span class="fee-label">Taxa acima de R$ 50k/mês</span><span class="fee-val fee-ok">Negociável</span></div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-label">🏦 Saques e prazos</div>
+        <div class="rate-main" style="font-size:20px">R$ 3,67/saque</div>
+        <div class="rate-note">Via Pix ou TED. Saques Pix caem em até 2 minutos — seg a sáb, 8h–20h.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Valor mínimo</span><span class="fee-val fee-neutral">Sem mínimo definido</span></div>
+        <div class="fee-row"><span class="fee-label">Prazo padrão (cartão)</span><span class="fee-val fee-ok">15 dias corridos</span></div>
+        <div class="fee-row"><span class="fee-label">Pix / Boleto (produtor)</span><span class="fee-val fee-ok">2 dias corridos</span></div>
+        <div class="fee-row"><span class="fee-label">Antecipação cartão p/ 2 dias</span><span class="fee-val fee-neutral">Disponível (ver financeiro)</span></div>
+        <div class="fee-row"><span class="fee-label">Limite CPF</span><span class="fee-val fee-ok">Sem limite atual*</span></div>
+        <div class="fee-row"><span class="fee-label">Limite CNPJ</span><span class="fee-val fee-ok">Nunca terá limite</span></div>
+        <div class="fee-row"><span class="fee-label">Diferença CPF vs CNPJ</span><span class="fee-val fee-neutral">Sem diferença de taxa</span></div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-label">🎬 Player de Vídeo</div>
+        <div class="rate-main" style="font-size:20px;color:var(--green-ok)">GRÁTIS</div>
+        <div class="rate-note">Hospedar e transmitir vídeos é 100% gratuito e sem limite de armazenamento declarado.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Hospedagem de vídeo</span><span class="fee-val fee-ok">Grátis, inclusa</span></div>
+        <div class="fee-row"><span class="fee-label">Streaming sem custo extra</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">Taxa de aprovação cartão</span><span class="fee-val fee-ok">&gt; 90% (KiwiPay)</span></div>
+        <div class="fee-row"><span class="fee-label">Processador próprio</span><span class="fee-val fee-ok">KiwiPay</span></div>
+        <div class="fee-row"><span class="fee-label">App mobile próprio</span><span class="fee-val fee-neutral">Não tem</span></div>
+        <div class="fee-row"><span class="fee-label">Layout cinematográfico</span><span class="fee-val fee-ok">Sim</span></div>
+      </div>
+    </div>
+
+    <div class="features-row">
+      <div class="features-title">📦 Recursos da plataforma</div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Área de membros grátis</strong> — Streaming de vídeos sem custo adicional<small>Lite (1 curso) e Completa (múltiplos cursos, domínio próprio)</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>KiwiPay</strong> — Processador próprio com aprovação &gt; 90%<small>Menos recusas em cartão — mais vendas aprovadas</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Checkout</strong> — Pix, boleto e cartão (aceita 2 cartões por compra)</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Order bump e upsell</strong> nativos</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Coprodução</strong> — Divisão de receita entre múltiplos produtores</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Afiliados</strong> — Marketplace próprio com links rastreados</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Assinaturas recorrentes</strong> — Pix, boleto e cartão</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Domínio personalizado</strong> na área de membros (plano completo)</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Certificado de conclusão</strong> emitido automaticamente</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Webhooks e integrações</strong> com ferramentas externas</span></div>
+      <div class="feature-item"><span class="fi-cross">✗</span><span><strong>Sem builder de landing page</strong> — precisa de ferramenta externa</span></div>
+      <div class="feature-item"><span class="fi-cross">✗</span><span><strong>Sem e-mail marketing nativo</strong> — integra via Zapier / ActiveCampaign</span></div>
+      <div class="feature-item"><span class="fi-cross">✗</span><span><strong>Sem app mobile</strong> para o aluno consumir conteúdo</span></div>
+    </div>
+
+    <div class="pros-cons">
+      <div>
+        <div class="pros-title pos">✦ Diferenciais</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Vídeo hosting 100% grátis — economia real em produtos com muitas aulas</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Cartão liberado em 15 dias vs 30 da Hotmart — fluxo de caixa muito mais rápido</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>KiwiPay próprio: aprovação &gt;90% — menos vendas perdidas por recusa</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Interface mais simples — curva de entrada mínima, primeiro produto no mesmo dia</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Apoio Y Combinator (Airbnb, Stripe, Dropbox) — credibilidade internacional</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Saques Pix processados em até 2 minutos (seg–sáb, 8h–20h)</div>
+      </div>
+      <div>
+        <div class="pros-title neg">✗ Desvantagens</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Sem landing page nativa — você precisa construir fora</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Sem e-mail marketing integrado — depende de ferramentas externas</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Sem app mobile para o aluno — experiência limitada em smartphone</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Marketplace de afiliados menor que o da Hotmart</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Relatórios simples — sem analytics avançado para operações maiores</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>CPF pode ter limite de saque futuramente (sem data definida)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICTO -->
+  <div class="platform-card ticto">
+    <div class="platform-header">
+      <div class="platform-name-group">
+        <div class="platform-logo-box">T</div>
+        <div>
+          <div class="platform-title">Ticto</div>
+          <div class="platform-tagline">Alta performance, checkout e funis em um nível à parte</div>
+        </div>
+      </div>
+      <div class="platform-badges">
+        <span class="badge badge-neutral">Fundada 2017 · BR</span>
+        <span class="badge badge-ok">39 países</span>
+        <span class="badge badge-ok">ViewAI nativo</span>
+      </div>
+    </div>
+
+    <div class="platform-body">
+      <div class="info-section">
+        <div class="section-label">💸 Taxas por venda</div>
+        <div class="rate-main">6,99% + R$ 2,49</div>
+        <div class="rate-note">Por venda aprovada. Sem mensalidade. Sem taxa de adesão.<br>Taxa intermediária — menor que Hotmart, maior que Kiwify na parte fixa.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Player de vídeo (ViewAI)</span><span class="fee-val fee-ok">GRÁTIS</span></div>
+        <div class="fee-row"><span class="fee-label">Parcelamento (juro comprador)</span><span class="fee-val fee-warn">3,49%/mês composto</span></div>
+        <div class="fee-row"><span class="fee-label">Negociação acima de R$ 200k/mês</span><span class="fee-val fee-ok">Disponível</span></div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-label">🏦 Saques e prazos</div>
+        <div class="rate-main" style="font-size:18px">R$ 4,80 ou R$ 9,60</div>
+        <div class="rate-note">Saque &gt; R$100: <strong style="color:var(--text)">R$ 4,80</strong>.<br>Saque &lt; R$100: <strong style="color:var(--red-warn)">R$ 9,60</strong>. Sempre vale sacar acima de R$100.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Valor mínimo</span><span class="fee-val fee-warn">R$ 50,00</span></div>
+        <div class="fee-row"><span class="fee-label">Prazo padrão (cartão)</span><span class="fee-val fee-warn">30 dias corridos</span></div>
+        <div class="fee-row"><span class="fee-label">Boleto</span><span class="fee-val fee-ok">2 dias após confirmação</span></div>
+        <div class="fee-row"><span class="fee-label">Antecipação (padrão)</span><span class="fee-val fee-warn">5,49% — libera 60%</span></div>
+        <div class="fee-row"><span class="fee-label">Reserva de segurança</span><span class="fee-val fee-neutral">40% bloqueado</span></div>
+        <div class="fee-row"><span class="fee-label">Limite CPF</span><span class="fee-val fee-warn">~R$ 1.900/mês*</span></div>
+        <div class="fee-row"><span class="fee-label">Limite CNPJ</span><span class="fee-val fee-ok">Sem limite</span></div>
+        <div class="fee-row"><span class="fee-label">Diferença CPF vs CNPJ</span><span class="fee-val fee-bad">CNPJ recomendado</span></div>
+      </div>
+
+      <div class="info-section">
+        <div class="section-label">🎬 Player de Vídeo (ViewAI)</div>
+        <div class="rate-main" style="font-size:20px;color:var(--green-ok)">GRÁTIS</div>
+        <div class="rate-note">ViewAI: player nativo com inteligência artificial integrada. Converte, otimiza e entrega vídeos sem ferramentas externas.</div>
+        <div class="separator"></div>
+        <div class="fee-row"><span class="fee-label">Hospedagem ViewAI</span><span class="fee-val fee-ok">Inclusa sem custo</span></div>
+        <div class="fee-row"><span class="fee-label">IA no player</span><span class="fee-val fee-ok">Sim (otimização auto)</span></div>
+        <div class="fee-row"><span class="fee-label">Integ. YouTube / Vimeo</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">Área de membros (Mozart)</span><span class="fee-val fee-ok">Grátis, estilo Netflix</span></div>
+        <div class="fee-row"><span class="fee-label">Quiz com bloqueio de módulo</span><span class="fee-val fee-ok">Sim</span></div>
+        <div class="fee-row"><span class="fee-label">App mobile</span><span class="fee-val fee-neutral">Sem app próprio</span></div>
+      </div>
+    </div>
+
+    <div class="features-row">
+      <div class="features-title">📦 Recursos da plataforma</div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Mozart</strong> — Área de membros estilo Netflix, gratuita e altamente personalizável<small>Temas MozartFlix, vídeo de capa, turmas, quiz com progressão por módulo</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Bolt</strong> — Checkout totalmente personalizável em tempo real<small>Cores, contador regressivo, notificações de vendas, pixel integrado, gatilhos de conversão</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Flow</strong> — Funis automáticos em caso de recusa<small>Se o cliente recusar, o sistema oferece automaticamente a próxima oferta</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Vitrine</strong> — Marketplace de afiliados com "velocímetro de produtos quentes"<small>Afiliados por convite do produtor — modelo mais controlado</small></span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Combyne</strong> — Agrupa produtos digitais e físicos numa única oferta</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Global</strong> — Processamento local em 39 países, 9 moedas</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>ViewAI</strong> — Player de vídeo com IA integrada, incluso na plataforma</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Order bump, upsell e downsell</strong> nativos no checkout</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Coprodução</strong> — Split de receita configurável</span></div>
+      <div class="feature-item"><span class="fi-check">✓</span><span><strong>Dashboard em tempo real</strong> — Atualiza a cada nova venda</span></div>
+      <div class="feature-item"><span class="fi-cross">✗</span><span><strong>Sem builder de landing page</strong> nativo — use ferramenta externa</span></div>
+      <div class="feature-item"><span class="fi-cross">✗</span><span><strong>Sem e-mail marketing nativo</strong> — integra via Mailchimp, ManyChat etc.</span></div>
+      <div class="feature-item"><span class="fi-warn">⚡</span><span><strong>Afiliados por convite</strong> — marketplace fechado, sem adesão livre<small>Dá mais controle ao produtor, mas limita o alcance orgânico</small></span></div>
+    </div>
+
+    <div class="pros-cons">
+      <div>
+        <div class="pros-title pos">✦ Diferenciais</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Checkout Bolt: o mais personalizável do mercado — contador, notificações, pixel em tempo real</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Flow: funil automático em caso de recusa — o cliente nunca simplesmente "sai"</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>ViewAI com IA integrada — player nativo e gratuito com otimização automática</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Mozart: área de membros mais visualmente trabalhada entre as três</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Global: vendas em 39 países com processamento local — mais aprovação internacional</div>
+        <div class="pros-item"><span class="icon" style="color:var(--green-ok)">→</span>Combyne: vender digital + físico juntos numa única oferta</div>
+      </div>
+      <div>
+        <div class="pros-title neg">✗ Desvantagens</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Saque abaixo de R$100 custa R$9,60 — sempre vale agregar antes de sacar</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Mínimo de saque R$50 — o mais alto entre as três</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>CPF tem limite de ~R$1.900/mês — CNPJ quase obrigatório quem escalar</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Antecipação custa 5,49% e libera só 60% do faturamento</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Prazo padrão do cartão igual à Hotmart: 30 dias</div>
+        <div class="pros-item"><span class="icon" style="color:var(--red-warn)">→</span>Afiliados por convite: menor tração orgânica de novos afiliados</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TABELA COMPARATIVA -->
+<div class="table-section">
+  <div class="section-heading">Resumo comparativo</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Critério</th>
+        <th>Hotmart</th>
+        <th>Kiwify</th>
+        <th>Ticto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Taxa por venda</td>
+        <td><span class="mono">9,9% + R$ 1,00</span></td>
+        <td><span class="mono">8,99% + R$ 2,49</span></td>
+        <td><span class="mono">6,99% + R$ 2,49</span> <span class="badge badge-ok" style="font-size:10px">menor %</span></td>
+      </tr>
+      <tr>
+        <td>Player de vídeo</td>
+        <td><span style="color:var(--gold)">+ R$ 2,49/venda</span></td>
+        <td><span style="color:var(--green-ok)">Grátis e ilimitado</span></td>
+        <td><span style="color:var(--green-ok)">ViewAI — Grátis com IA</span></td>
+      </tr>
+      <tr>
+        <td>Taxa de saque</td>
+        <td><span class="mono fee-ok">R$ 1,99</span> <span class="badge badge-ok" style="font-size:10px">menor</span></td>
+        <td><span class="mono">R$ 3,67</span></td>
+        <td><span class="mono">R$ 4,80 (&gt;R$100)<br>R$ 9,60 (&lt;R$100)</span></td>
+      </tr>
+      <tr>
+        <td>Valor mínimo saque</td>
+        <td><span class="mono">R$ 2,00</span></td>
+        <td><span class="mono">Sem mínimo</span></td>
+        <td><span class="mono fee-warn">R$ 50,00</span></td>
+      </tr>
+      <tr>
+        <td>Prazo (cartão)</td>
+        <td><span style="color:var(--red-warn)">30 dias</span></td>
+        <td><span style="color:var(--green-ok)">15 dias</span> <span class="badge badge-ok" style="font-size:10px">mais rápido</span></td>
+        <td><span style="color:var(--red-warn)">30 dias</span></td>
+      </tr>
+      <tr>
+        <td>Antecipação cartão</td>
+        <td>3,59% (2d) / 2,19% (14d)</td>
+        <td>Disponível (ver financeiro)</td>
+        <td><span style="color:var(--red-warn)">5,49% — libera 60%</span></td>
+      </tr>
+      <tr>
+        <td>Limite CPF</td>
+        <td><span style="color:var(--green-ok)">Sem limite atual</span></td>
+        <td><span style="color:var(--green-ok)">Sem limite atual*</span></td>
+        <td><span style="color:var(--red-warn)">~R$ 1.900/mês</span></td>
+      </tr>
+      <tr>
+        <td>Diferença CPF vs CNPJ</td>
+        <td>Sem diferença</td>
+        <td>Sem diferença</td>
+        <td><span style="color:var(--red-warn)">CNPJ recomendado</span></td>
+      </tr>
+      <tr>
+        <td>Landing page nativa</td>
+        <td><span style="color:var(--green-ok)">✓ Hotmart Pages</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+      </tr>
+      <tr>
+        <td>E-mail marketing nativo</td>
+        <td><span style="color:var(--green-ok)">✓ Hotmart Send</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+      </tr>
+      <tr>
+        <td>App mobile do aluno</td>
+        <td><span style="color:var(--green-ok)">✓ Sparkle</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+      </tr>
+      <tr>
+        <td>Funil automático (recusa)</td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+        <td><span style="color:var(--red-warn)">✗ Não tem</span></td>
+        <td><span style="color:var(--ticto)">✓ Flow — exclusivo</span></td>
+      </tr>
+      <tr>
+        <td>Checkout personalizável</td>
+        <td>Padrão</td>
+        <td>Padrão</td>
+        <td><span style="color:var(--ticto)">✓ Bolt — nível superior</span></td>
+      </tr>
+      <tr>
+        <td>Presença internacional</td>
+        <td><span style="color:var(--green-ok)">188+ países</span></td>
+        <td>Limitado</td>
+        <td><span style="color:var(--ticto)">39 países (processamento local)</span></td>
+      </tr>
+      <tr>
+        <td>Afiliados</td>
+        <td><span style="color:var(--green-ok)">Maior do Brasil</span></td>
+        <td>Médio — aberto</td>
+        <td>Fechado (por convite)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <div class="footer-icon">ℹ</div>
+  <p>Taxas verificadas em junho de 2026 nas centrais de ajuda oficiais das plataformas. Valores sujeitos a alteração com aviso prévio. *O limite de saque para CPF na Kiwify não existe atualmente, mas pode ser implementado futuramente com aviso de 30 dias. **O limite de CPF na Ticto (~R$1.900/mês) segue critérios internos da plataforma alinhados à regulamentação da Receita Federal; CNPJ não tem esse limite. Cálculos do simulador consideram apenas a taxa base por venda, sem antecipação, parcelamento ou tributos. Player de vídeo não está incluído no cálculo (Kiwify e Ticto incluem grátis; Hotmart cobra separado).</p>
+</div>
+
+<script>
+  const priceInput = document.getElementById('priceInput');
+
+  function fmt(v) {
+    return 'R$ ' + v.toFixed(2).replace('.', ',');
+  }
+
+  function calculate() {
+    const price = parseFloat(priceInput.value) || 0;
+    if (price <= 0) return;
+
+    // Hotmart: 9.9% + R$1
+    const hotFee  = price * 0.099 + 1;
+    const hotNet  = price - hotFee;
+
+    // Kiwify: 8.99% + R$2.49
+    const kiwiFee = price * 0.0899 + 2.49;
+    const kiwiNet = price - kiwiFee;
+
+    // Ticto: 6.99% + R$2.49
+    const tictoFee = price * 0.0699 + 2.49;
+    const tictoNet = price - tictoFee;
+
+    const best = Math.max(hotNet, kiwiNet, tictoNet);
+
+    function update(id, net, fee, breakdown) {
+      document.getElementById('net-' + id).textContent = fmt(net);
+      document.getElementById('gross-' + id).textContent = `Sobre ${fmt(price)} — retém ${fmt(fee)}`;
+      document.getElementById('breakdown-' + id).textContent = breakdown;
+      document.getElementById('bar-' + id).style.width = ((net / best) * 100) + '%';
+      document.getElementById('card-' + id).classList.toggle('winner', net === best);
+    }
+
+    update('hot',   hotNet,   hotFee,   `9,9% (${fmt(price*0.099)}) + R$ 1,00`);
+    update('kiwi',  kiwiNet,  kiwiFee,  `8,99% (${fmt(price*0.0899)}) + R$ 2,49 | vídeo grátis`);
+    update('ticto', tictoNet, tictoFee, `6,99% (${fmt(price*0.0699)}) + R$ 2,49 | ViewAI grátis`);
+  }
+
+  priceInput.addEventListener('input', calculate);
+  calculate();
+</script>
+</body>
+</html>
